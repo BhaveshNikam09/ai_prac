@@ -1,0 +1,11 @@
+?- start.
+--- PLANT DISEASE DIAGNOSIS SYSTEM ---
+Please answer the following questions with yes. or no.
+
+Enter observed symptoms as a list (end with a period).
+Example: [white_powder_on_leaves, curling_leaves, stunted_growth].
+|: [white_powder_on_leaves, curling_leaves, stunted_growth].
+
+Diagnosis Result: The plant may be suffering from powdery_mildew.
+Remedy: Remove affected leaves, avoid overhead watering, and use sulfur-based fungicide.
+true.

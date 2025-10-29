@@ -1,0 +1,78 @@
+% ------------------------------------------
+% Expert System for Plant Disease Diagnosis
+% Works perfectly on SWISH
+% ------------------------------------------
+
+start :-
+    write('--- PLANT DISEASE DIAGNOSIS SYSTEM ---'), nl,
+    write('Please answer the following questions with yes. or no.'), nl, nl,
+    ask_symptoms(Symptoms),
+    diagnose(Symptoms, Disease),
+    nl, write('Diagnosis Result: The plant may be suffering from '), 
+    write(Disease), nl,
+    remedy(Disease).
+
+start :-
+    nl, write('Sorry, the system cannot identify the disease.'), nl.
+
+% ------------------------------------------
+% Asking for symptoms from user
+% ------------------------------------------
+ask_symptoms(Symptoms) :-
+    write('Enter observed symptoms as a list (end with a period).'), nl,
+    write('Example: [white_powder_on_leaves, curling_leaves, stunted_growth].'), nl,
+    read(Symptoms).
+
+% ------------------------------------------
+% Diagnosis rules
+% ------------------------------------------
+diagnose(Symptoms, powdery_mildew) :-
+    member(white_powder_on_leaves, Symptoms),
+    member(curling_leaves, Symptoms),
+    member(stunted_growth, Symptoms).
+
+diagnose(Symptoms, leaf_spot) :-
+    member(brown_or_black_spots, Symptoms),
+    member(yellow_halo_around_spots, Symptoms),
+    member(falling_leaves, Symptoms).
+
+diagnose(Symptoms, root_rot) :-
+    member(wilting_leaves, Symptoms),
+    member(soft_or_black_roots, Symptoms),
+    member(bad_smell_from_soil, Symptoms).
+
+diagnose(Symptoms, rust) :-
+    member(orange_spots_on_leaves, Symptoms),
+    member(leaves_turning_yellow, Symptoms),
+    member(premature_leaf_drop, Symptoms).
+
+diagnose(Symptoms, blight) :-
+    member(brown_patches_on_stem, Symptoms),
+    member(leaves_wilting, Symptoms),
+    member(dark_lesions_on_stem, Symptoms).
+
+diagnose(Symptoms, healthy) :-
+    member(green_leaves, Symptoms),
+    member(no_spots, Symptoms),
+    member(normal_growth, Symptoms).
+
+% ------------------------------------------
+% Remedies
+% ------------------------------------------
+remedy(powdery_mildew) :-
+    write('Remedy: Remove affected leaves, avoid overhead watering, and use sulfur-based fungicide.').
+
+remedy(leaf_spot) :-
+    write('Remedy: Remove infected leaves, improve air circulation, and apply copper fungicide.').
+
+remedy(root_rot) :-
+    write('Remedy: Improve soil drainage, reduce watering, and repot the plant in fresh soil.').
+
+remedy(rust) :-
+    write('Remedy: Prune infected leaves, avoid wetting foliage, and apply fungicide.').
+
+remedy(blight) :-
+    write('Remedy: Cut and destroy affected areas, disinfect tools, and use a suitable fungicide.').
+
+remedy(healthy) :-
+    write('Your plant appears healthy! Continue regular care and watering.').
